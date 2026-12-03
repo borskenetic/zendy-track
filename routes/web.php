@@ -216,6 +216,7 @@ Route::middleware(['auth', 'can:isAdmin'])->group(function () {
     Route::post('/admin/pending/{id}/reject', [StudentController::class, 'reject'])->name('students.reject');
     Route::get('/pending', [PendingStudentController::class, 'index'])->name('pending.index');
     Route::post('/pending/approve-selected', [PendingStudentController::class, 'bulkApprove'])->name('pending.bulk-approve');
+    Route::post('/pending/reject-selected', [PendingStudentController::class, 'bulkReject'])->name('pending.bulk-reject');
     
     Route::get('/pending/employees', [PendingEmployeeController::class, 'index'])->name('pending.employees');
     Route::post('/pending/employees/approve/{id}', [PendingEmployeeController::class, 'approve'])->name('employees.approve');

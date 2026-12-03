@@ -143,4 +143,27 @@ class PendingStudentController extends Controller
     
         return back()->with('success', 'User rejected.');
     }
+
+    public function bulkReject(Request $request)
+    {
+        $ids = collect($request->input('ids', []))
+            ->map(fn ($id) => (int) $id)
+            ->filter(fn ($id) => $id > 0)
+            ->unique()
+            ->values();
+
+        if ($ids->isEmpty()) {
+            return back()->with('error', 'Select at least one registration to reject.');
+        }
+
+        $count = PendingUser::whereIn('id', $ids)->delete();
+
+        if ($count === 0) {
+            return back()->with('error', 'Those registrations are no longer pending.');
+        }
+
+        $message = $count === 1 ? '1 user rejected.' : "{$count} users rejected.";
+
+        return back()->with('success', $message);
+    }
 }

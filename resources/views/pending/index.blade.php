@@ -10,7 +10,8 @@
 
 <div class="card-surface" style="padding: 0; overflow: hidden;">
     <div class="bulk-bar">
-        <button type="submit" class="btn-app btn-success-app btn-sm-app" id="bulkPendingButton" form="bulkPendingForm" disabled>Approve selected</button>
+        <button type="submit" class="btn-app btn-success-app btn-sm-app" id="bulkPendingApproveButton" form="bulkPendingForm" formaction="{{ route('pending.bulk-approve') }}" disabled>Approve selected</button>
+        <button type="submit" class="btn-app btn-danger-app btn-sm-app" id="bulkPendingRejectButton" form="bulkPendingForm" formaction="{{ route('pending.bulk-reject') }}" disabled>Reject selected</button>
         <span id="bulkPendingCount" class="bulk-count">None selected</span>
     </div>
     <div class="table-wrap" style="border: none;">
@@ -61,14 +62,22 @@
 @endsection
 
 @push('scripts')
-<script src="{{ asset('js/bulk-select.js') }}?v=2"></script>
+<script src="{{ asset('js/bulk-select.js') }}?v=3"></script>
 <script>
 initBulkSelect({
     formId: 'bulkPendingForm',
     selectAllId: 'selectAllPending',
     countId: 'bulkPendingCount',
-    buttonId: 'bulkPendingButton',
-    confirmMessage: (count) => 'Approve ' + count + ' selected registration' + (count === 1 ? '' : 's') + '?',
+    actions: [
+        {
+            buttonId: 'bulkPendingApproveButton',
+            confirmMessage: (count) => 'Approve ' + count + ' selected registration' + (count === 1 ? '' : 's') + '?',
+        },
+        {
+            buttonId: 'bulkPendingRejectButton',
+            confirmMessage: (count) => 'Reject ' + count + ' selected registration' + (count === 1 ? '' : 's') + '?',
+        },
+    ],
 });
 </script>
 @endpush
